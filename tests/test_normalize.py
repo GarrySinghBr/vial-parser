@@ -47,6 +47,8 @@ def test_catalog_has_no_conflicting_aliases():
         ("x10E9/L", "10*9/L"),
         ("x 10E12/L", "10*12/L"),
         ("10^9/L", "10*9/L"),
+        ("x10E3/uL", "10*3/uL"),
+        ("x10^6/µL", "10*6/uL"),
         ("fl", "fL"),
         ("mL/min/1.73m**2", "mL/min/{1.73_m2}"),
         ("IU/L", "U/L"),
@@ -63,6 +65,29 @@ def test_conversions_both_directions():
     assert units.convert("ferritin", 120, "ng/mL", "ug/L") == 120
     with pytest.raises(units.ConversionError):
         units.convert("ferritin", 1, "mmol/L", "ug/L")
+
+
+@pytest.mark.parametrize(
+    "value, from_unit, to_unit, expected",
+    [
+        # Scale-only conversions work for any analyte, even one with no factors.
+        (6.5, "x10E3/uL", "x10E9/L", 6.5),
+        (5.4, "x10E6/uL", "10*12/L", 5.4),
+        (250, "x10^3/µL", "10*9/L", 250),
+        (14.2, "g/dL", "g/L", 142),
+        (0.9, "mmol/L", "umol/L", 900),
+        (450, "pg/mL", "ng/L", 450),
+    ],
+)
+def test_scale_only_conversions(value, from_unit, to_unit, expected):
+    assert units.convert("anything", value, from_unit, to_unit) == pytest.approx(expected)
+
+
+def test_scale_conversions_never_cross_dimensions():
+    # Mass to molar needs a molar mass, so only an analyte's own factor can do it.
+    with pytest.raises(units.ConversionError):
+        units.convert("anything", 1, "mg/dL", "mmol/L")
+    assert units.convert("hematocrit", 45, "%", "L/L") == pytest.approx(0.45)
 
 
 @pytest.mark.parametrize(

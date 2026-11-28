@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-28
+
+### Added
+
+- Unit conversions that differ only by scale now work for any analyte: mass concentrations (g/dL, mg/dL, ng/mL, pg/mL, ...), molar concentrations (mmol/L, umol/L, ...) and cell counts per litre or microlitre (x10E3/uL to 10*9/L).
+- Cell counts per microlitre are canonicalized (`x10E3/uL` to `10*3/uL`), and hematocrit converts between % and L/L.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
@@ -33,6 +40,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `vial-parser` CLI with `parse`, `eval`, `snapshot`, `schema` and `extractors` commands.
 - Evaluation harness that scores parsing against expected-answer files.
 
-[Unreleased]: https://github.com/GarrySinghBr/vial-parser/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/GarrySinghBr/vial-parser/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/GarrySinghBr/vial-parser/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/GarrySinghBr/vial-parser/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/GarrySinghBr/vial-parser/releases/tag/v0.1.0
