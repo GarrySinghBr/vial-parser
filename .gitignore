@@ -1,0 +1,14 @@
+# Real lab reports contain personal health information (name, health card
+# number, address). They live in corpus/private/ locally and are never
+# committed. Only synthetic or public sample reports belong in this repo.
+corpus/private/*
+!corpus/private/.gitkeep
+
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/

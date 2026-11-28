@@ -1,0 +1,39 @@
+name: New lab format
+description: Request support for a lab or report format.
+labels: [lab-format]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach a real lab report.** If the lab publishes a sample report, link to it.
+        Otherwise, describe the layout below.
+  - type: input
+    id: lab
+    attributes:
+      label: Lab or provider
+      placeholder: LifeLabs
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Country and region
+      placeholder: Canada, British Columbia
+    validations:
+      required: true
+  - type: input
+    id: sample
+    attributes:
+      label: Public sample report
+      description: A link to a sample report published by the lab, if one exists.
+  - type: textarea
+    id: layout
+    attributes:
+      label: Layout description
+      description: Columns, how panels are marked, date format, decimal separator, language, and anything unusual.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I have reports in this format and can test an extractor locally.

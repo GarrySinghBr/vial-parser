@@ -1,0 +1,33 @@
+name: Bug report
+description: Something was parsed wrongly, or the parser failed.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach a real lab report, a screenshot of one, or values copied from one.** Issues are public.
+        Describe the layout instead, or recreate the problem with invented values.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did the parser return, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Layout details
+      description: The lab or format, and how the affected rows are printed (for example "the unit wraps onto the next line"). Use invented values.
+  - type: input
+    id: version
+    attributes:
+      label: vial-parser version
+      description: Output of `vial-parser --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and OS
+      placeholder: Python 3.13, Windows 11
