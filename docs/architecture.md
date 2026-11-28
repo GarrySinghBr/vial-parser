@@ -81,7 +81,7 @@ Accuracy is measured, not assumed. A corpus pairs each report with an expected-a
 
 Corpus sources, in order of how much they can be shared:
 
-1. **Synthetic reports** (planned): generated from layout templates with random but plausible values, so the correct answers are known exactly. Varies layout, locale, units, range notation, wrapping and page breaks, and can simulate scanning artefacts for OCR.
+1. **Synthetic reports** (`synth/`): generated in several regional layouts with random but plausible values, so the correct answers are known exactly. Each style chooses its own names, language, units, number and date notation, range notation and flags, and the Ontario style also reproduces structural quirks such as wrapped names, group headers, comment paragraphs and page breaks. Simulated scanning artefacts for OCR are planned.
 2. **Public sample reports** published by labs and vendors, labelled by hand.
 3. **Private real reports**, kept outside the repository and used only locally.
 

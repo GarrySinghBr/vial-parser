@@ -103,7 +103,23 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("extractors", help="list available extractors")
     sp.set_defaults(func=_cmd_extractors)
+
+    sp = sub.add_parser("synth", help="generate synthetic reports with expected answers (needs [synth])")
+    sp.add_argument("out_dir")
+    sp.add_argument("--style", action="append", help="layout style; repeat for several (default: all)")
+    sp.add_argument("--count", type=int, default=10, help="reports per style (default: 10)")
+    sp.add_argument("--seed", type=int, default=0, help="first seed; output is deterministic per seed")
+    sp.set_defaults(func=_cmd_synth)
     return p
+
+
+def _cmd_synth(args: argparse.Namespace) -> int:
+    from . import synth
+
+    for style in args.style or synth.styles():
+        paths = synth.generate(args.out_dir, style, args.count, args.seed)
+        print(f"{style}: wrote {len(paths)} reports to {args.out_dir}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -22,8 +22,9 @@ class Analyte:
 
 def match_key(name: str) -> str:
     """Case, punctuation and spacing-insensitive key: 'LDL CHOLESTEROL CALC.'
-    and 'ldl-cholesterol (calc)' both become 'LDLCHOLESTEROLCALC'."""
-    return re.sub(r"[^A-Z0-9]", "", name.upper())
+    and 'ldl-cholesterol (calc)' both become 'LDLCHOLESTEROLCALC'. Letters
+    outside ASCII are kept, so 'Hämoglobin' stays distinct from 'Hmoglobin'."""
+    return re.sub(r"[\W_]", "", name.upper())
 
 
 @lru_cache(maxsize=1)

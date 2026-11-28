@@ -26,7 +26,7 @@ from .normalize.units import canonical_unit
 from .pipeline import parse
 from .schema import LabReport, Observation
 
-SCORED_FIELDS = ("value", "unit", "ref_low", "ref_high", "flag")
+SCORED_FIELDS = ("analyte_id", "value", "unit", "ref_low", "ref_high", "flag")
 
 
 @dataclass

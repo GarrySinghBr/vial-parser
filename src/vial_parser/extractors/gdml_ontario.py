@@ -423,18 +423,24 @@ def _looks_like_categorical(cols: dict[str, list[str]]) -> bool:
 def _panel_at(rows: list[Row], i: int, layout: Columns) -> Optional[str]:
     """Panel name if row i is a panel header: an all-caps label followed
     shortly by "Collected On <date>"."""
-    cols = _row_cols(rows[i], layout)
-    name_txt = " ".join(cols["name"])
-    lookahead = " ".join(_row_text(rows[j]) for j in range(i + 1, min(i + 3, len(rows))))
-    if (
-        name_txt
-        and not cols["result"]
-        and not cols["ref"]
-        and "Collected" in lookahead
-        and "On" in lookahead
-        and name_txt.strip().isupper()
-    ):
-        return name_txt.strip()
+
+    def label_only(k: int) -> Optional[str]:
+        cols = _row_cols(rows[k], layout)
+        text = " ".join(cols["name"]).strip()
+        return text if text and text.isupper() and not cols["result"] and not cols["ref"] else None
+
+    name_txt = label_only(i)
+    if not name_txt:
+        return None
+    for j in range(i + 1, min(i + 3, len(rows))):
+        text = _row_text(rows[j])
+        if "Collected" in text and "On" in text:
+            return name_txt
+        # Another all-caps label in between is the real panel header, and this
+        # row is something else, such as the wrapped end of the previous
+        # result's name ("BILIRUBIN" / "TOTAL") just above it.
+        if label_only(j):
+            return None
     return None
 
 

@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Synthetic report generator (`vial_parser.synth`, `vial-parser synth`) with three layout styles: `ontario_grid`, `us_columns` and `de_befund`. Each report comes with an exact expected-answers file. Requires the new `synth` extra.
+- `analyte_id` is scored by `vial-parser eval` when an expected-answers file includes it.
+- German and US name variants in the analyte catalog.
+
+### Fixed
+
+- `gdml_ontario`: the wrapped last line of a result name directly above a panel heading (for example "BILIRUBIN" / "TOTAL") was mistaken for the panel heading.
+- Analyte name matching kept only ASCII letters, so names such as "Hämoglobin" lost characters before matching.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

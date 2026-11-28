@@ -34,6 +34,7 @@ It is the parsing engine behind [Vial](https://github.com/GarrySinghBr/vial), an
 - **Two layers per result.** The raw printed text is kept beside the normalized interpretation, so normalization can improve without re-parsing documents.
 - **Provenance and review signals.** Every result records its page and bounding box, a confidence score and machine-readable issues (`unknown_analyte`, `implausible_value`, `sex_specific_range`, ...).
 - **Evaluation harness.** Score the parser against a corpus of reports with expected answers.
+- **Synthetic test reports.** Generate reports in several regional layouts with exact expected answers, so accuracy can be measured without anyone's real data.
 
 ## Installation
 
@@ -63,7 +64,10 @@ vial-parser extractors                    # list supported formats
 vial-parser schema                        # print the output JSON Schema
 vial-parser eval corpus/                  # score against expected answers
 vial-parser snapshot report.pdf           # draft an expected-answers file
+vial-parser synth out/ --count 20         # generate synthetic reports
 ```
+
+The `synth` command needs the optional `synth` extra: `pip install "vial-parser[synth] @ git+https://github.com/GarrySinghBr/vial-parser"`.
 
 ### Python
 
@@ -155,6 +159,23 @@ total: 100.0% of results found, 100.0% of fields correct
 
 `--min-accuracy 0.98` makes the command exit non-zero below a threshold, for use in CI.
 
+### Synthetic reports
+
+Real reports can't be shared, so the generator produces reports in several regional layouts, filled with random but plausible values, each with an exact expected-answers file. Output is deterministic for a given seed.
+
+| Style | Modelled on | Units | Notation |
+|---|---|---|---|
+| `ontario_grid` | Ontario NAME / RESULT / REF RANGE / ALERT reports | SI | `Mon/DD/YYYY`, wrapped names, group headers, comments |
+| `us_columns` | US Test / Result / Flag / Units / Reference Interval reports | Conventional | `MM/DD/YYYY`, `High`/`Low` flags, `0-44` and `>39` ranges |
+| `de_befund` | German *Laborbefund* | Conventional | German names, decimal commas, `DD.MM.YYYY`, `+`/`-` flags |
+
+```bash
+vial-parser synth corpus/synthetic --count 50
+vial-parser eval corpus/synthetic
+```
+
+All lab names, patients and physicians in generated reports are fictional, and every page is marked as a synthetic test report.
+
 ## Privacy
 
 Lab reports contain personal health information. vial-parser runs entirely locally and makes no network calls.
@@ -167,7 +188,7 @@ Lab reports contain personal health information. vial-parser runs entirely local
 - [x] GDML Ontario extractor
 - [x] Normalizer: analyte catalog, units, ranges, flags, dates
 - [x] Evaluation harness
-- [ ] Synthetic report generator for test data across layouts and locales
+- [x] Synthetic report generator for test data across layouts and locales
 - [ ] Generic table extractor for unknown layouts
 - [ ] OCR for scanned reports and photos
 - [ ] Optional LLM fallback, with every value checked against the source text
