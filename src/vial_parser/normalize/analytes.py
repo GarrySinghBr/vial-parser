@@ -55,6 +55,20 @@ def _index() -> dict[str, str]:
     return index
 
 
+# Specimen words some labs put around a test name ("Serum ferritin",
+# "Ferritin, plasma", "S-Ferritin"). Removing them never changes which test
+# it is. Urine is deliberately not listed: a urine result is a different test.
+_SPECIMEN_PREFIX = re.compile(r"^(?:serum|plasma|whole blood|blood|[spb])\s*[-:,]?\s+|^[spb]-", re.I)
+_SPECIMEN_SUFFIX = re.compile(r"\s*(?:,\s*|\()\s*(?:serum|plasma|whole blood|blood)\s*\)?$", re.I)
+
+
 def resolve(name: str) -> Optional[Analyte]:
-    analyte_id = _index().get(match_key(name))
-    return catalog()[analyte_id] if analyte_id else None
+    candidates = [name]
+    stripped = _SPECIMEN_SUFFIX.sub("", _SPECIMEN_PREFIX.sub("", name.strip()))
+    if stripped and stripped != name:
+        candidates.append(stripped)
+    for candidate in candidates:
+        analyte_id = _index().get(match_key(candidate))
+        if analyte_id:
+            return catalog()[analyte_id]
+    return None

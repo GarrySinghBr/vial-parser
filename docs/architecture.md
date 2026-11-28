@@ -38,13 +38,17 @@ An extractor implements two methods:
 
 The registry runs `detect` on every extractor and uses the highest scorer above a threshold. Extractors return printed text only (`"x10E9/L"`, `">=60"`, `"M: 7.6 - 31.4"`); they do not convert or interpret it.
 
-Planned extractor kinds, all behind the same interface:
+Extractor kinds, all behind the same interface:
 
 | Kind | Purpose | Status |
 |---|---|---|
 | Template | One known lab layout, deterministic and fast | `gdml_ontario` |
-| Generic table | Reports with a recognizable result table but no template | Planned |
+| Generic table | Reports with a recognizable result-table header but no template | `generic_table` |
 | LLM | Fallback for anything else, opt-in | Planned |
+
+The generic table extractor finds the header row by its vocabulary in English, German or French, merging header labels split over several lines, and takes each column's position from it. Rows are read by which column their words fall in; a value column may also carry the flag ("226 +"); bold lines with no value are panel headings; lines directly under a result are its comments. It infers the locale from the header language, decimal separators and units, and the order of numeric dates from the dates themselves where possible. It caps its detection score below a template's, so a matching template always wins, and gives its results a lower confidence.
+
+Known limits: one result per row (no wrapped names or units), and reports with no header row at all.
 
 The LLM extractor must **ground** every value: the returned value string has to appear in the document's words near the position it claims, or the row is rejected. This guards against invented values, the main risk of using a language model on health data.
 

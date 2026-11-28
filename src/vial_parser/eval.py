@@ -27,6 +27,7 @@ from .pipeline import parse
 from .schema import LabReport, Observation
 
 SCORED_FIELDS = ("analyte_id", "value", "unit", "ref_low", "ref_high", "flag")
+SCORED_META_FIELDS = ("collected_on", "requested_on", "reported_on")
 
 
 @dataclass
@@ -90,6 +91,15 @@ def score_report(report: LabReport, expected: dict, name: str = "") -> DocScore:
             else:
                 score.mismatches.append(f"{exp['name']}.{f}: got {got!r}, expected {exp[f]!r}")
     score.extra = [o.raw.name for k, o in by_key.items() if k not in seen]
+    for f in SCORED_META_FIELDS:
+        if f not in expected.get("meta", {}):
+            continue
+        score.field_total += 1
+        got, want = getattr(report.meta, f), expected["meta"][f]
+        if got == want:
+            score.field_correct += 1
+        else:
+            score.mismatches.append(f"meta.{f}: got {got!r}, expected {want!r}")
     return score
 
 

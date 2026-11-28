@@ -6,13 +6,17 @@ from __future__ import annotations
 from ..document import Document
 from .base import Extractor, NoResultsError, RawObservation, RawReport
 from .gdml_ontario import GdmlOntarioExtractor
+from .generic_table import GenericTableExtractor
 
+# Templates score up to 1.0 on their own layouts; the generic table extractor
+# caps its score below that, so it only wins when no template recognizes the
+# report.
 EXTRACTORS: list[Extractor] = [
     GdmlOntarioExtractor(),
+    GenericTableExtractor(),
 ]
 
-# Below this detection score no template is trusted; once a generic table
-# extractor and an LLM fallback exist, they take over here.
+# Below this score no extractor is trusted, and the report is rejected.
 MIN_SCORE = 0.5
 
 
@@ -31,8 +35,8 @@ def pick(doc: Document) -> tuple[float, Extractor]:
     score, extractor = rank(doc)[0]
     if score < MIN_SCORE:
         raise NoResultsError(
-            f"no extractor recognizes this report (best: {extractor.id} at {score:.2f}). "
-            "Unknown formats need the generic or LLM extractor, which don't exist yet."
+            f"no extractor recognizes this report (best: {extractor.id} at {score:.2f}): "
+            "no known template matches and no result-table header was found"
         )
     return score, extractor
 

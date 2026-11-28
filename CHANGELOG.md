@@ -8,9 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Synthetic report generator (`vial_parser.synth`, `vial-parser synth`) with three layout styles: `ontario_grid`, `us_columns` and `de_befund`. Each report comes with an exact expected-answers file. Requires the new `synth` extra.
-- `analyte_id` is scored by `vial-parser eval` when an expected-answers file includes it.
-- German and US name variants in the analyte catalog.
+- `generic_table` extractor: reads any report with a result-table header row in English, German or French, as a fallback when no template matches. Handles headers split over several lines, flags printed beside the value, comments under a result, and infers locale and numeric date order.
+- Synthetic report generator (`vial_parser.synth`, `vial-parser synth`) with four layout styles: `ontario_grid`, `us_columns`, `de_befund` and the held-out `uk_hospital`. Each report comes with an exact expected-answers file. Requires the new `synth` extra.
+- `vial-parser eval` scores `analyte_id`, and report dates (`collected_on`, `requested_on`, `reported_on`), when an expected-answers file includes them.
+- German, US and British name variants in the analyte catalog, and matching that ignores specimen words ("Serum ferritin", "Ferritin, plasma", "S-Ferritin").
 
 ### Fixed
 

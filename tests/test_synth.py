@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from vial_parser import NoResultsError, parse
+from vial_parser import parse
 from vial_parser.eval import expected_path, score_report
 from vial_parser.normalize import analytes
 from vial_parser.normalize.values import parse_range
@@ -65,19 +65,29 @@ def test_writes_pdf_and_expected_answers(style, tmp_path):
     assert expected["observations"]
 
 
-def test_ontario_extractor_reads_synthetic_ontario_reports_exactly(tmp_path):
-    for pdf in generate(tmp_path, "ontario_grid", count=25, seed=100):
-        s = score_report(parse(pdf), json.loads(expected_path(pdf).read_text("utf-8")))
+# Which extractor should read each layout. uk_hospital was written after the
+# generic table extractor, as a held-out check that it generalizes.
+EXPECTED_EXTRACTOR = {
+    "ontario_grid": "gdml_ontario",
+    "us_columns": "generic_table",
+    "de_befund": "generic_table",
+    "uk_hospital": "generic_table",
+}
+
+
+def test_every_style_has_an_expected_extractor():
+    assert set(EXPECTED_EXTRACTOR) == set(STYLES)
+
+
+@pytest.mark.parametrize("style", STYLES)
+def test_synthetic_reports_are_read_exactly(style, tmp_path):
+    for pdf in generate(tmp_path, style, count=20, seed=100):
+        report = parse(pdf)
+        assert report.parser.extractor == EXPECTED_EXTRACTOR[style]
+        s = score_report(report, json.loads(expected_path(pdf).read_text("utf-8")))
         assert not s.missing and not s.extra and not s.mismatches, (
             pdf.name,
             s.missing,
             s.extra,
             s.mismatches,
         )
-
-
-@pytest.mark.parametrize("style", [s for s in STYLES if s != "ontario_grid"])
-@pytest.mark.xfail(raises=NoResultsError, strict=True, reason="no extractor for this layout yet")
-def test_layouts_without_an_extractor_are_not_supported_yet(style, tmp_path):
-    (pdf,) = generate(tmp_path, style, count=1)
-    parse(pdf)

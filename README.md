@@ -120,9 +120,12 @@ The `schema_version` follows semantic versioning: new fields are a minor change,
 
 ## Supported formats
 
-| Extractor | Lab / format | Region | Status |
-|---|---|---|---|
-| `gdml_ontario` | GDML (OHIP) reports | Ontario, Canada | Supported |
+| Extractor | Handles | Region |
+|---|---|---|
+| `gdml_ontario` | GDML (OHIP) reports | Ontario, Canada |
+| `generic_table` | Any report with a result-table header row in English, German or French, such as *Test / Result / Units / Reference Interval* | Any |
+
+Templates are tried first. The generic extractor is a fallback: it reads one result per row and doesn't handle names or units wrapped over several lines, so its results carry lower confidence.
 
 Adding a format is described in [docs/adding-a-lab-format.md](docs/adding-a-lab-format.md). Requests for new formats are welcome as [issues](https://github.com/GarrySinghBr/vial-parser/issues/new/choose).
 
@@ -168,6 +171,9 @@ Real reports can't be shared, so the generator produces reports in several regio
 | `ontario_grid` | Ontario NAME / RESULT / REF RANGE / ALERT reports | SI | `Mon/DD/YYYY`, wrapped names, group headers, comments |
 | `us_columns` | US Test / Result / Flag / Units / Reference Interval reports | Conventional | `MM/DD/YYYY`, `High`/`Low` flags, `0-44` and `>39` ranges |
 | `de_befund` | German *Laborbefund* | Conventional | German names, decimal commas, `DD.MM.YYYY`, `+`/`-` flags |
+| `uk_hospital` | UK hospital pathology reports | SI, HbA1c in mmol/mol | British names, right-aligned results, bracketed ranges, `DD-Mon-YYYY` |
+
+`uk_hospital` was written after the generic table extractor and is used as a held-out check that the extractor generalizes beyond the layouts it was developed against.
 
 ```bash
 vial-parser synth corpus/synthetic --count 50
@@ -189,7 +195,8 @@ Lab reports contain personal health information. vial-parser runs entirely local
 - [x] Normalizer: analyte catalog, units, ranges, flags, dates
 - [x] Evaluation harness
 - [x] Synthetic report generator for test data across layouts and locales
-- [ ] Generic table extractor for unknown layouts
+- [x] Generic table extractor for unknown layouts
+- [ ] Wrapped names and units in the generic table extractor
 - [ ] OCR for scanned reports and photos
 - [ ] Optional LLM fallback, with every value checked against the source text
 - [ ] Extractor drafts generated from reviewed corrections

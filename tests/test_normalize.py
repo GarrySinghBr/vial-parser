@@ -15,6 +15,14 @@ from vial_parser.normalize import analytes, normalize_observation, units, values
         ("TC/HDL-C RATIO", "chol_hdl_ratio"),
         ("Haemoglobin", "hemoglobin"),
         ("tTG-IgA", "ttg_iga"),
+        ("Hämoglobin", "hemoglobin"),
+        ("GPT (ALT)", "alt"),
+        # Specimen words around a name don't change the test.
+        ("Serum ferritin", "ferritin"),
+        ("Ferritin, plasma", "ferritin"),
+        ("Ferritin (serum)", "ferritin"),
+        ("S-Ferritin", "ferritin"),
+        ("P-Glucose", "glucose"),
     ],
 )
 def test_resolve_aliases(printed, expected_id):
@@ -23,6 +31,8 @@ def test_resolve_aliases(printed, expected_id):
 
 def test_unknown_analyte_resolves_to_none():
     assert analytes.resolve("SOMETHING NEW") is None
+    # A urine result is a different test from the blood one, so it must not match.
+    assert analytes.resolve("Urine glucose") is None
 
 
 def test_catalog_has_no_conflicting_aliases():

@@ -44,6 +44,19 @@ def test_matches_expected_answers_exactly(gdml_report):
     assert not s.mismatches, s.mismatches
 
 
+def test_generic_extractor_is_a_usable_fallback(gdml_report):
+    """Without the template, the generic extractor should still recover most
+    results. It can't handle this layout's wrapped names and units, which is
+    why the template exists; this guards against the fallback regressing."""
+    exp_file = expected_path(gdml_report)
+    if not exp_file.exists():
+        pytest.skip(f"{exp_file.name} not present")
+    import json
+
+    s = score_report(parse(gdml_report, "generic_table"), json.loads(exp_file.read_text("utf-8")))
+    assert s.recall >= 0.55 and s.field_accuracy >= 0.85, (s.recall, s.field_accuracy)
+
+
 def test_report_structure(gdml_report):
     r = parse(gdml_report)
     assert r.parser.extractor == "gdml_ontario"
