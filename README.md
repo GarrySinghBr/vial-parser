@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-Turn lab report PDFs into structured, normalized results.
+A layout-aware extraction engine for lab reports. It rebuilds result tables from PDF word geometry and normalizes analytes (LOINC), units (UCUM), reference ranges and flags into a versioned JSON schema, with provenance and confidence for every value.
 
 Every lab prints results differently: different layouts, analyte names, units, reference-range notation, date formats and languages. vial-parser reads a report and returns one consistent JSON format. Each result is mapped to a canonical analyte, carries its source position on the page, and has a confidence score and a list of anything that needs a human to check it.
 
