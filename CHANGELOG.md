@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 
 - `generic_table` extractor: reads any report with a result-table header row in English, German or French, as a fallback when no template matches. Handles headers split over several lines, flags printed beside the value, comments under a result, and infers locale and numeric date order.
@@ -31,5 +33,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `vial-parser` CLI with `parse`, `eval`, `snapshot`, `schema` and `extractors` commands.
 - Evaluation harness that scores parsing against expected-answer files.
 
-[Unreleased]: https://github.com/GarrySinghBr/vial-parser/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/GarrySinghBr/vial-parser/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/GarrySinghBr/vial-parser/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/GarrySinghBr/vial-parser/releases/tag/v0.1.0

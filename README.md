@@ -41,7 +41,7 @@ It is the parsing engine behind [Vial](https://github.com/GarrySinghBr/vial), an
 Requires Python 3.11 or later.
 
 ```bash
-pip install "git+https://github.com/GarrySinghBr/vial-parser@v0.1.0"
+pip install "git+https://github.com/GarrySinghBr/vial-parser@v0.2.0"
 ```
 
 For development:
@@ -110,7 +110,7 @@ for obs in report.observations:
       "issues": []
     }
   ],
-  "parser": { "version": "0.1.0", "extractor": "gdml_ontario", "extractor_score": 1.0 }
+  "parser": { "version": "0.2.0", "extractor": "gdml_ontario", "extractor_score": 1.0 }
 }
 ```
 

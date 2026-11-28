@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vial-parser"
-version = "0.1.0"
-description = "Turn lab report PDFs from any lab into structured, normalized results."
+version = "0.2.0"
+description = "Lab report PDF extraction engine with LOINC and UCUM normalization."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
